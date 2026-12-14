@@ -1,5 +1,7 @@
 extends Node2D
 
+enum MenuAction { RAIN, QUIT }
+
 const drag_threshold := 6
 
 var charge := 0
@@ -14,10 +16,15 @@ const click_hole_radius := 1
 @onready var normal_scale: Vector2 = $Cloud.scale
 @onready var normal_tint: Color = $Cloud.self_modulate
 @onready var rain: AnimatedSprite2D = $Rain
+@onready var pet_menu: PopupMenu = $PopupMenu
 @onready var click_shape: CollisionShape2D = $Cloud/CloudHitbox/CollisionShape2D
 
 func _on_cloud_hitbox_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+	if not event is InputEventMouseButton or not event.pressed:
+		return
+	if event.button_index == MOUSE_BUTTON_RIGHT and not holding_cloud:
+		show_pet_menu(Vector2i(event.position))
+	elif event.button_index == MOUSE_BUTTON_LEFT:
 		holding_cloud = true
 		dragging = false
 		window_at_press = DisplayServer.window_get_position()
@@ -27,8 +34,37 @@ func _on_cloud_hitbox_input_event(_viewport: Node, event: InputEvent, _shape_idx
 
 func _ready() -> void:
 	rain.hide()
+	pet_menu.add_item("Rain now", MenuAction.RAIN)
+	pet_menu.add_item("Quit Pocket Storm", MenuAction.QUIT)
+	pet_menu.id_pressed.connect(_on_pet_menu_pressed)
+
+
+func show_pet_menu(click_position: Vector2i) -> void:
+	DisplayServer.window_set_mouse_passthrough(PackedVector2Array())
+	last_click_hole = Rect2i()
+	pet_menu.set_item_disabled(pet_menu.get_item_index(MenuAction.RAIN), charge == 3)
+	pet_menu.popup_on_parent(Rect2i(click_position, pet_menu.size))
+
+
+func _on_pet_menu_pressed(id: int) -> void:
+	match id:
+		MenuAction.RAIN:
+			charge = 3
+			start_rain()
+		MenuAction.QUIT:
+			quit_pet()
+
+
+func quit_pet() -> void:
+	$ChargeSound.stop()
+	$RainSound.stop()
+	# Let the audio mixer release its streams before closing the game
+	await get_tree().create_timer(0.1).timeout
+	get_tree().quit()
 
 func _process(_delta: float) -> void:
+	if pet_menu.visible:
+		return
 	update_click_through()
 	if not holding_cloud:
 		return
@@ -62,6 +98,8 @@ func charge_cloud() -> void:
 
 
 func start_rain() -> void:
+	$Cloud.scale = normal_scale * 1.2
+	$Cloud.self_modulate = Color("#8896b8")
 	rain.show()
 	rain.play(&"rain")
 	$RainSound.play()

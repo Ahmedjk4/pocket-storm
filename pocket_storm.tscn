@@ -246,6 +246,8 @@ scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_lh655")
 animation = &"rain"
 
+[node name="PopupMenu" type="PopupMenu" parent="." unique_id=1626714635]
+
 [node name="ChargeSound" type="AudioStreamPlayer" parent="." unique_id=928845024]
 stream = ExtResource("5_s3wrw")
 volume_db = -12.0
