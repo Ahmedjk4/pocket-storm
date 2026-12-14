@@ -162,5 +162,7 @@ func maybe_strike_lightning() -> void:
 		return
 
 	lightning.stop()
+	$ThunderSound.stop()
 	lightning.show()
 	lightning.play(&"strike")
+	$ThunderSound.play()
