@@ -45,6 +45,8 @@ func charge_cloud() -> void:
 	if charge == 3:
 		return  # Extra clicks during rain leave the timer alone.
 
+	$ChargeSound.pitch_scale = 1.0 + (charge - 1) * 0.12
+	$ChargeSound.play()
 	charge += 1
 	match charge:
 		1:
@@ -58,9 +60,9 @@ func charge_cloud() -> void:
 func start_rain() -> void:
 	rain.show()
 	rain.play(&"rain")
-
-	await get_tree().create_timer(3.0).timeout
-
+	$RainSound.play()
+	await get_tree().create_timer(15.0).timeout
+	$RainSound.stop()
 	rain.stop()
 	rain.hide()
 	$Cloud.scale = normal_scale
