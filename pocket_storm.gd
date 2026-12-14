@@ -1,21 +1,49 @@
 extends Node2D
-var charge: int = 0
+
+const DRAG_THRESHOLD := 6
+
+var charge := 0
+var holding_cloud := false
+var dragging := false
+var mouse_at_press := Vector2i.ZERO
+var window_at_press := Vector2i.ZERO
+
 @onready var normal_scale: Vector2 = $Cloud.scale
 
-func _ready() -> void:
-	pass
 
-func _process(delta: float) -> void:
-	pass
-
-
-func _on_cloud_hitbox_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+func _on_cloud_hitbox_input_event(
+	_viewport: Node, event: InputEvent, _shape_idx: int
+) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		charge += 1
-		match charge:
-			1:
-				$Cloud.scale = normal_scale * 1.2
-			2:
-				$Cloud.self_modulate = Color("#8896b8")
-			3:
-				print("Rain goes here")
+		holding_cloud = true
+		dragging = false
+		mouse_at_press = DisplayServer.mouse_get_position()
+		window_at_press = DisplayServer.window_get_position()
+
+
+func _process(_delta: float) -> void:
+	if not holding_cloud:
+		return
+
+	var movement := DisplayServer.mouse_get_position() - mouse_at_press
+	if movement.length_squared() >= DRAG_THRESHOLD * DRAG_THRESHOLD:
+		dragging = true
+
+	if dragging:
+		DisplayServer.window_set_position(window_at_press + movement)
+
+	if not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		holding_cloud = false
+		if not dragging:
+			charge_cloud()
+
+
+func charge_cloud() -> void:
+	charge += 1
+	match charge:
+		1:
+			$Cloud.scale = normal_scale * 1.2
+		2:
+			$Cloud.self_modulate = Color("#8896b8")
+		3:
+			print("Rain goes here")
