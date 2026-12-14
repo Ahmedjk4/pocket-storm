@@ -12,12 +12,15 @@ var window_at_press := Vector2i.ZERO
 var last_click_hole := Rect2i()
 var last_window_size := Vector2i.ZERO
 const click_hole_radius := 1
+const rain_duration := 15.0
 
 @onready var normal_scale: Vector2 = $Cloud.scale
 @onready var normal_tint: Color = $Cloud.self_modulate
 @onready var rain: AnimatedSprite2D = $Rain
 @onready var pet_menu: PopupMenu = $PopupMenu
 @onready var click_shape: CollisionShape2D = $Cloud/CloudHitbox/CollisionShape2D
+@export_range(0.0, 1.0, 0.05) var lightning_chance := 0.65
+@onready var lightning: AnimatedSprite2D = $Lightning
 
 func _on_cloud_hitbox_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if not event is InputEventMouseButton or not event.pressed:
@@ -37,6 +40,7 @@ func _ready() -> void:
 	pet_menu.add_item("Rain now", MenuAction.RAIN)
 	pet_menu.add_item("Quit Pocket Storm", MenuAction.QUIT)
 	pet_menu.id_pressed.connect(_on_pet_menu_pressed)
+	lightning.animation_finished.connect(lightning.hide)
 
 
 func show_pet_menu(click_position: Vector2i) -> void:
@@ -103,7 +107,8 @@ func start_rain() -> void:
 	rain.show()
 	rain.play(&"rain")
 	$RainSound.play()
-	await get_tree().create_timer(15.0).timeout
+	maybe_strike_lightning()
+	await get_tree().create_timer(rain_duration).timeout
 	$RainSound.stop()
 	rain.stop()
 	rain.hide()
@@ -145,3 +150,17 @@ func update_click_through() -> void:
 		Vector2(0, window_size.y), Vector2.ZERO,
 		a, Vector2(a.x, b.y), b, Vector2(b.x, a.y), a,
 	]))
+
+func maybe_strike_lightning() -> void:
+	if randf() >= lightning_chance:
+		return
+
+	var delay := randf_range(0.2, 0.8) * rain_duration
+	await get_tree().create_timer(delay).timeout
+
+	if not rain.is_playing():
+		return
+
+	lightning.stop()
+	lightning.show()
+	lightning.play(&"strike")
