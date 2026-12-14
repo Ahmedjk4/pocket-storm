@@ -1,3 +1,106 @@
 [gd_scene format=3 uid="uid://clusefb1bl73i"]
 
+[ext_resource type="Texture2D" uid="uid://07mh047qeo64" path="res://assets/spritepilot-weather-pack/32px/cloud-32px_strip12.png" id="1_j2qpg"]
+[ext_resource type="Script" uid="uid://b1hbq2diwkkdo" path="res://cloud.gd" id="2_6ommw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ommw"]
+atlas = ExtResource("1_j2qpg")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dpckk"]
+atlas = ExtResource("1_j2qpg")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yrwqp"]
+atlas = ExtResource("1_j2qpg")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s3wrw"]
+atlas = ExtResource("1_j2qpg")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wabb4"]
+atlas = ExtResource("1_j2qpg")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ypt72"]
+atlas = ExtResource("1_j2qpg")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5knyo"]
+atlas = ExtResource("1_j2qpg")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0yv0w"]
+atlas = ExtResource("1_j2qpg")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ogimj"]
+atlas = ExtResource("1_j2qpg")
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i4d7s"]
+atlas = ExtResource("1_j2qpg")
+region = Rect2(288, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_47yay"]
+atlas = ExtResource("1_j2qpg")
+region = Rect2(320, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7xqoo"]
+atlas = ExtResource("1_j2qpg")
+region = Rect2(352, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x3ivu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ommw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dpckk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yrwqp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s3wrw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wabb4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ypt72")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5knyo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0yv0w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ogimj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i4d7s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_47yay")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7xqoo")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
 [node name="PocketStorm" type="Node2D" unique_id=933018457]
+
+[node name="Cloud" type="AnimatedSprite2D" parent="." unique_id=376839369]
+texture_filter = 1
+position = Vector2(256, 256)
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_x3ivu")
+autoplay = "default"
+script = ExtResource("2_6ommw")
