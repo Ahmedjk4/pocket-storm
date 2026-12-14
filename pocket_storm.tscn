@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://clusefb1bl73i"]
 
+[ext_resource type="Script" uid="uid://c1h7lo7cmgv3d" path="res://pocket_storm.gd" id="1_dpckk"]
 [ext_resource type="Texture2D" uid="uid://07mh047qeo64" path="res://assets/spritepilot-weather-pack/32px/cloud-32px_strip12.png" id="1_j2qpg"]
 [ext_resource type="Script" uid="uid://b1hbq2diwkkdo" path="res://cloud.gd" id="2_6ommw"]
 
@@ -95,7 +96,11 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_giwx5"]
+size = Vector2(27.400005, 17.399998)
+
 [node name="PocketStorm" type="Node2D" unique_id=933018457]
+script = ExtResource("1_dpckk")
 
 [node name="Cloud" type="AnimatedSprite2D" parent="." unique_id=376839369]
 texture_filter = 1
@@ -104,3 +109,12 @@ scale = Vector2(5, 5)
 sprite_frames = SubResource("SpriteFrames_x3ivu")
 autoplay = "default"
 script = ExtResource("2_6ommw")
+
+[node name="CloudHitbox" type="Area2D" parent="Cloud" unique_id=817440275]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cloud/CloudHitbox" unique_id=99660095]
+position = Vector2(0.5, -1.2999992)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_giwx5")
+
+[connection signal="input_event" from="Cloud/CloudHitbox" to="." method="_on_cloud_hitbox_input_event"]
