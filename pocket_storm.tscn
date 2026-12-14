@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c1h7lo7cmgv3d" path="res://pocket_storm.gd" id="1_dpckk"]
 [ext_resource type="Texture2D" uid="uid://07mh047qeo64" path="res://assets/spritepilot-weather-pack/32px/cloud-32px_strip12.png" id="1_j2qpg"]
 [ext_resource type="Script" uid="uid://b1hbq2diwkkdo" path="res://cloud.gd" id="2_6ommw"]
+[ext_resource type="Texture2D" uid="uid://dsj18xwo3bq6p" path="res://assets/spritepilot-weather-pack/32px/rain-32px_strip16.png" id="4_yrwqp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6ommw"]
 atlas = ExtResource("1_j2qpg")
@@ -99,6 +100,126 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_giwx5"]
 size = Vector2(27.400005, 17.399998)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_yo5j1"]
+atlas = ExtResource("4_yrwqp")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u3s6y"]
+atlas = ExtResource("4_yrwqp")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pov3f"]
+atlas = ExtResource("4_yrwqp")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i50r6"]
+atlas = ExtResource("4_yrwqp")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4llf0"]
+atlas = ExtResource("4_yrwqp")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4jn8d"]
+atlas = ExtResource("4_yrwqp")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5wxx2"]
+atlas = ExtResource("4_yrwqp")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_og7sl"]
+atlas = ExtResource("4_yrwqp")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xuyob"]
+atlas = ExtResource("4_yrwqp")
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r65ip"]
+atlas = ExtResource("4_yrwqp")
+region = Rect2(288, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pcb4e"]
+atlas = ExtResource("4_yrwqp")
+region = Rect2(320, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_24elv"]
+atlas = ExtResource("4_yrwqp")
+region = Rect2(352, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vc3q5"]
+atlas = ExtResource("4_yrwqp")
+region = Rect2(384, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_na4h8"]
+atlas = ExtResource("4_yrwqp")
+region = Rect2(416, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1r0ep"]
+atlas = ExtResource("4_yrwqp")
+region = Rect2(448, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qgkqr"]
+atlas = ExtResource("4_yrwqp")
+region = Rect2(480, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lh655"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yo5j1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u3s6y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pov3f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i50r6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4llf0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4jn8d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5wxx2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_og7sl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xuyob")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r65ip")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pcb4e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_24elv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vc3q5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_na4h8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1r0ep")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qgkqr")
+}],
+"loop": 1,
+"name": &"rain",
+"speed": 16.0
+}]
+
 [node name="PocketStorm" type="Node2D" unique_id=933018457]
 script = ExtResource("1_dpckk")
 
@@ -116,5 +237,12 @@ script = ExtResource("2_6ommw")
 position = Vector2(0.5, -1.2999992)
 scale = Vector2(0.99999976, 0.99999976)
 shape = SubResource("RectangleShape2D_giwx5")
+
+[node name="Rain" type="AnimatedSprite2D" parent="." unique_id=1511109162]
+texture_filter = 1
+position = Vector2(256, 350)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_lh655")
+animation = &"rain"
 
 [connection signal="input_event" from="Cloud/CloudHitbox" to="." method="_on_cloud_hitbox_input_event"]

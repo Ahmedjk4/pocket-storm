@@ -9,7 +9,8 @@ var mouse_at_press := Vector2i.ZERO
 var window_at_press := Vector2i.ZERO
 
 @onready var normal_scale: Vector2 = $Cloud.scale
-
+@onready var normal_tint: Color = $Cloud.self_modulate
+@onready var rain: AnimatedSprite2D = $Rain
 
 func _on_cloud_hitbox_input_event(
 	_viewport: Node, event: InputEvent, _shape_idx: int
@@ -20,12 +21,15 @@ func _on_cloud_hitbox_input_event(
 		mouse_at_press = DisplayServer.mouse_get_position()
 		window_at_press = DisplayServer.window_get_position()
 
+func _ready() -> void:
+	rain.hide()
 
 func _process(_delta: float) -> void:
 	if not holding_cloud:
 		return
 
 	var movement := DisplayServer.mouse_get_position() - mouse_at_press
+
 	if movement.length_squared() >= DRAG_THRESHOLD * DRAG_THRESHOLD:
 		dragging = true
 
@@ -36,9 +40,11 @@ func _process(_delta: float) -> void:
 		holding_cloud = false
 		if not dragging:
 			charge_cloud()
-
-
+	
 func charge_cloud() -> void:
+	if charge == 3:
+		return  # Extra clicks during rain leave the timer alone.
+
 	charge += 1
 	match charge:
 		1:
@@ -46,4 +52,17 @@ func charge_cloud() -> void:
 		2:
 			$Cloud.self_modulate = Color("#8896b8")
 		3:
-			print("Rain goes here")
+			start_rain()
+
+
+func start_rain() -> void:
+	rain.show()
+	rain.play(&"rain")
+
+	await get_tree().create_timer(3.0).timeout
+
+	rain.stop()
+	rain.hide()
+	$Cloud.scale = normal_scale
+	$Cloud.self_modulate = normal_tint
+	charge = 0
