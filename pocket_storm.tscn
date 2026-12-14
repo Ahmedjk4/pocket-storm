@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://07mh047qeo64" path="res://assets/spritepilot-weather-pack/32px/cloud-32px_strip12.png" id="1_j2qpg"]
 [ext_resource type="Script" uid="uid://b1hbq2diwkkdo" path="res://cloud.gd" id="2_6ommw"]
 [ext_resource type="Texture2D" uid="uid://dsj18xwo3bq6p" path="res://assets/spritepilot-weather-pack/32px/rain-32px_strip16.png" id="4_yrwqp"]
+[ext_resource type="AudioStream" uid="uid://djvfkc0mmr7f" path="res://assets/Audio/pluck_001.ogg" id="5_s3wrw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6ommw"]
 atlas = ExtResource("1_j2qpg")
@@ -244,5 +245,10 @@ position = Vector2(256, 350)
 scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_lh655")
 animation = &"rain"
+
+[node name="ChargeSound" type="AudioStreamPlayer" parent="." unique_id=928845024]
+stream = ExtResource("5_s3wrw")
+volume_db = -12.0
+autoplay = true
 
 [connection signal="input_event" from="Cloud/CloudHitbox" to="." method="_on_cloud_hitbox_input_event"]
