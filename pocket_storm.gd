@@ -1,10 +1,11 @@
 extends Node2D
 
-enum MenuAction { RAIN, QUIT }
+enum MenuAction { RAIN, QUIT, CLEAR_MUSHROOMS }
 
 const drag_threshold := 6
 
 var charge := 0
+var mushrooms_cleared_this_storm := false
 var holding_cloud := false
 var dragging := false
 var mouse_at_press := Vector2i.ZERO
@@ -38,6 +39,7 @@ func _on_cloud_hitbox_input_event(_viewport: Node, event: InputEvent, _shape_idx
 func _ready() -> void:
 	rain.hide()
 	pet_menu.add_item("Rain now", MenuAction.RAIN)
+	pet_menu.add_item("Clear mushrooms", MenuAction.CLEAR_MUSHROOMS)
 	pet_menu.add_item("Quit Pocket Storm", MenuAction.QUIT)
 	pet_menu.id_pressed.connect(_on_pet_menu_pressed)
 	lightning.animation_finished.connect(lightning.hide)
@@ -47,6 +49,8 @@ func show_pet_menu(click_position: Vector2i) -> void:
 	DisplayServer.window_set_mouse_passthrough(PackedVector2Array())
 	last_click_hole = Rect2i()
 	pet_menu.set_item_disabled(pet_menu.get_item_index(MenuAction.RAIN), charge == 3)
+	var clear_index := pet_menu.get_item_index(MenuAction.CLEAR_MUSHROOMS)
+	pet_menu.set_item_disabled(clear_index, not get_tree().has_group(&"desktop_mushrooms"))
 	pet_menu.popup_on_parent(Rect2i(click_position, pet_menu.size))
 
 
@@ -55,6 +59,9 @@ func _on_pet_menu_pressed(id: int) -> void:
 		MenuAction.RAIN:
 			charge = 3
 			start_rain()
+		MenuAction.CLEAR_MUSHROOMS:
+			mushrooms_cleared_this_storm = true
+			get_tree().call_group(&"desktop_mushrooms", &"queue_free")
 		MenuAction.QUIT:
 			quit_pet()
 
@@ -102,13 +109,19 @@ func charge_cloud() -> void:
 
 
 func start_rain() -> void:
+	mushrooms_cleared_this_storm = false
 	$Cloud.scale = normal_scale * 1.2
 	$Cloud.self_modulate = Color("#8896b8")
 	rain.show()
 	rain.play(&"rain")
 	$RainSound.play()
 	maybe_strike_lightning()
-	await get_tree().create_timer(rain_duration).timeout
+	var sprout_delay := rain_duration * 0.25
+	var grow_duration := rain_duration - sprout_delay
+	await get_tree().create_timer(sprout_delay).timeout
+	if not mushrooms_cleared_this_storm:
+		DesktopMushroom.plant_below($Cloud, grow_duration)
+	await get_tree().create_timer(grow_duration).timeout
 	$RainSound.stop()
 	rain.stop()
 	rain.hide()
